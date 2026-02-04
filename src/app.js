@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 
 const productRoutes = require("./routes/product.routes");
+const searchRoutes = require("./routes/search.routes");
 
 app.use(express.json());
 
@@ -13,6 +14,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/v1/product", productRoutes);
+app.use("/api/v1/search", searchRoutes);
 
 const PORT = 3000;
 app.listen(PORT, () => {
