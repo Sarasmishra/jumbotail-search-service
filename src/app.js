@@ -1,10 +1,12 @@
 const express = require("express");
 const app = express();
-
 const productRoutes = require("./routes/product.routes");
 const searchRoutes = require("./routes/search.routes");
+const { generateProducts } = require("./utils/seedProducts");
 
 app.use(express.json());
+// seed catalog
+generateProducts(1000);
 
 app.get("/health", (req, res) => {
   return res.status(200).json({
