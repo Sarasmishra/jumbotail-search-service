@@ -94,13 +94,29 @@ const normalizeText = (text) => {
   
     return score;
   };
+
+  const filterCandidates = (products, query) => {
+    // brand filtering
+    if (query.includes("iphone") || query.includes("apple")) {
+      return products.filter(p => p.brand === "apple");
+    }
+  
+    if (query.includes("samsung")) {
+      return products.filter(p => p.brand === "samsung");
+    }
+  
+    return products; // fallback
+  };
+  
   
   const rankProducts = (products, rawQuery) => {
     const normalizedQuery = normalizeText(rawQuery);
     const intent = extractIntent(normalizedQuery);
     const tokens = normalizedQuery.split(" ");
   
-    return products
+    const filteredProducts = filterCandidates(products, normalizedQuery);
+  
+    return filteredProducts
       .map(product => ({
         product,
         score: calculateScore(product, intent, tokens)
@@ -109,6 +125,7 @@ const normalizeText = (text) => {
       .sort((a, b) => b.score - a.score)
       .map(item => item.product);
   };
+  
   
 module.exports = {
     rankProducts
