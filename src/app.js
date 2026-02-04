@@ -1,11 +1,10 @@
 const express = require("express");
-
 const app = express();
 
-// Global middlewares
+const productRoutes = require("./routes/product.routes");
+
 app.use(express.json());
 
-// Health check endpoint
 app.get("/health", (req, res) => {
   return res.status(200).json({
     status: "OK",
@@ -13,8 +12,9 @@ app.get("/health", (req, res) => {
   });
 });
 
-const PORT = 3000;
+app.use("/api/v1/product", productRoutes);
 
+const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
