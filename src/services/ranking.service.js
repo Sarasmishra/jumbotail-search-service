@@ -96,17 +96,33 @@ const normalizeText = (text) => {
   };
 
   const filterCandidates = (products, query) => {
-    // brand filtering
+    let filtered = products;
+  
+    // Brand filtering
     if (query.includes("iphone") || query.includes("apple")) {
-      return products.filter(p => p.brand === "apple");
+      filtered = filtered.filter(p => p.brand === "apple");
     }
   
     if (query.includes("samsung")) {
-      return products.filter(p => p.brand === "samsung");
+      filtered = filtered.filter(p => p.brand === "samsung");
     }
   
-    return products; // fallback
+    // Category filtering
+    if (
+      query.includes("cover") ||
+      query.includes("case") ||
+      query.includes("charger") ||
+      query.includes("accessory")
+    ) {
+      filtered = filtered.filter(p => p.category === "accessory");
+    } else {
+      // default to mobiles for phone-related queries
+      filtered = filtered.filter(p => p.category === "mobile");
+    }
+  
+    return filtered;
   };
+  
   
   
   const rankProducts = (products, rawQuery) => {
